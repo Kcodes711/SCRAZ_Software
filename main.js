@@ -34,6 +34,12 @@ if (strip) {
 }
 
 // Authentication helpers for static portal pages
+const BUSINESS_PORTAL_EMAIL = 'partner@scraz.com';
+const BUSINESS_PORTAL_PASSWORD = 'Business2025!';
+const BUSINESS_PORTAL_NAME = 'SCRAZ Corporate';
+const ADMIN_USERNAME = 'admin';
+const ADMIN_PASSWORD = 'SCRAZ2025!';
+
 const pageUrl = window.location.href;
 const isBusinessPortal = pageUrl.includes('business/portal.html');
 const isAdminLoginPage = pageUrl.includes('/admin.html') || pageUrl.endsWith('admin.html');
@@ -47,11 +53,11 @@ const authStore = {
     return localStorage.getItem(this.businessKey) === 'true';
   },
   getBusinessName() {
-    return localStorage.getItem(this.businessNameKey) || 'Business Partner';
+    return localStorage.getItem(this.businessNameKey) || BUSINESS_PORTAL_NAME;
   },
-  signInBusiness(name) {
+  signInBusiness() {
     localStorage.setItem(this.businessKey, 'true');
-    localStorage.setItem(this.businessNameKey, name);
+    localStorage.setItem(this.businessNameKey, BUSINESS_PORTAL_NAME);
   },
   signOutBusiness() {
     localStorage.removeItem(this.businessKey);
@@ -115,7 +121,7 @@ if (isAdminLoginPage) {
       event.preventDefault();
       const username = document.getElementById('adminUsername')?.value.trim();
       const password = document.getElementById('adminPassword')?.value.trim();
-      if (username === 'admin' && password === 'SCRAZ2025!') {
+      if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
         authStore.signInAdmin();
         showAdminRedirect('Admin access granted. Redirecting...');
       } else {
@@ -143,7 +149,6 @@ if (isAdminPanelPage) {
 
 if (isBusinessPortal) {
   const loginForm = document.getElementById('portalLoginForm');
-  const registerForm = document.getElementById('portalRegisterForm');
   const portalStatus = document.getElementById('portalStatus');
   const userNameElement = document.getElementById('portalUserName');
   const dashboardSection = document.getElementById('portalDashboard');
@@ -181,36 +186,17 @@ if (isBusinessPortal) {
     loginForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const email = document.getElementById('portalEmail')?.value.trim();
-      const name = email?.split('@')[0] || 'Partner';
-      if (email && email.includes('@')) {
-        authStore.signInBusiness(name);
-        if (portalStatus) {
-          portalStatus.textContent = 'Welcome back. Signing you in...';
-          showElement(portalStatus);
-        }
-        showDashboard();
-      } else if (portalStatus) {
-        portalStatus.textContent = 'Please enter a valid business email address.';
-        showElement(portalStatus);
-      }
-    });
-  }
+      const password = document.getElementById('portalPassword')?.value.trim();
 
-  if (registerForm) {
-    registerForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = document.getElementById('portalName')?.value.trim();
-      const email = document.getElementById('portalRegisterEmail')?.value.trim();
-      const password = document.getElementById('portalRegisterPassword')?.value.trim();
-      if (name && email && email.includes('@') && password.length >= 6) {
-        authStore.signInBusiness(name);
+      if (email === BUSINESS_PORTAL_EMAIL && password === BUSINESS_PORTAL_PASSWORD) {
+        authStore.signInBusiness();
         if (portalStatus) {
-          portalStatus.textContent = 'Account created. You are now signed in.';
+          portalStatus.textContent = 'Business access granted. Signing you in...';
           showElement(portalStatus);
         }
         showDashboard();
       } else if (portalStatus) {
-        portalStatus.textContent = 'Please complete all fields and choose a password of 6+ characters.';
+        portalStatus.textContent = 'Invalid business email or password. Please try again.';
         showElement(portalStatus);
       }
     });
