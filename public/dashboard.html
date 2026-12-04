@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community Dashboard — SCRAZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dash-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.25rem; margin-bottom:2.5rem; }
+    .dash-stat { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:1.5rem; text-align:center; box-shadow:var(--shadow-sm); }
+    .dash-stat .ds-num { font-family:var(--font-display); font-size:2rem; font-weight:900; color:var(--green-dark); }
+    .dash-stat .ds-lbl { font-size:0.75rem; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.07em; margin-top:0.25rem; }
+    .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+    .dash-panel { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+    .dash-panel-header { padding:1.25rem 1.5rem; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .dash-panel-header h3 { font-family:var(--font-display); font-size:1rem; color:var(--green-dark); }
+    .dash-panel-header.gold { background:var(--gold); }
+    .dash-panel-header.gold h3 { color:var(--green-deep); }
+    .dash-panel-header.dark { background:var(--green-dark); }
+    .dash-panel-header.dark h3 { color:var(--white); }
+    .dash-panel-header.red-h { background:var(--red); }
+    .dash-panel-header.red-h h3 { color:var(--white); }
+    .wall-list { padding:0; }
+    .wall-item { display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; border-bottom:1px solid var(--gray-100); transition:background 0.15s; }
+    .wall-item:hover { background:var(--off-white); }
+    .wall-item:last-child { border-bottom:none; }
+    .wall-rank { font-family:var(--font-display); font-size:1.1rem; font-weight:900; color:var(--gray-400); width:28px; text-align:center; flex-shrink:0; }
+    .wall-rank.gold-rank { color:var(--gold); }
+    .wall-rank.red-rank { color:var(--red); }
+    .wall-biz { flex:1; }
+    .wall-biz strong { display:block; font-size:0.9rem; font-weight:700; color:var(--gray-800); }
+    .wall-biz span { font-size:0.76rem; color:var(--gray-400); }
+    .wall-score-display { display:flex; flex-direction:column; align-items:flex-end; gap:0.3rem; min-width:80px; }
+    .wall-pct { font-weight:800; font-size:0.92rem; color:var(--green-dark); }
+    .needs-list { padding:0; }
+    .need-item { padding:1rem 1.5rem; border-bottom:1px solid var(--gray-100); }
+    .need-item:last-child { border-bottom:none; }
+    .need-item h4 { font-size:0.88rem; font-weight:700; color:var(--gray-800); margin-bottom:0.3rem; }
+    .need-item p { font-size:0.78rem; color:var(--gray-500); }
+    .need-meta { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.4rem; }
+    .dash-notice { background:var(--gold-pale); border:1px solid var(--gold-light); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:2rem; font-size:0.88rem; color:#92400e; }
+    @media(max-width:768px){ .dash-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="watermark"></div>
+<div class="topbar"><div class="topbar-inner"><div class="topbar-left"><span>📍 Plot 4813B Makishi Road, Emmasdale, Lusaka</span><span>📞 +260 977 933 722</span><span>✉ scraz3476@gmail.com</span></div><div class="topbar-actions"><a href="business/portal.html" class="tb-btn tb-outline">Business Portal</a><a href="admin.html" class="tb-btn tb-gold">Admin Panel</a></div></div></div>
+<nav class="navbar"><div class="nav-inner"><a href="index.html" class="nav-logo"><img src="images/logo.webp" alt="SCRAZ Logo"><div class="logo-text"><span class="logo-main">SCRAZ</span><span class="logo-sub">Zambia</span></div></a><div class="nav-links"><a href="index.html" class="nav-link">Home</a><a href="about.html" class="nav-link">About</a><a href="news.html" class="nav-link">News & Advocacy</a><a href="images.html" class="nav-link">Images</a><a href="dashboard.html" class="nav-link active">Community Dashboard</a><a href="contact.html" class="nav-link">Contact</a></div><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobileMenu"><a href="index.html" class="mob-link">Home</a><a href="about.html" class="mob-link">About</a><a href="news.html" class="mob-link">News & Advocacy</a><a href="images.html" class="mob-link">Images</a><a href="dashboard.html" class="mob-link">Community Dashboard</a><a href="contact.html" class="mob-link">Contact</a></div></nav>
+<div class="page-header"><div class="page-header-inner"><div class="breadcrumb"><a href="index.html">Home</a> › Community Dashboard</div><h1>Community Dashboard</h1><div class="gold-line"></div><p>Live public view of community needs, corporate CSR scores, and accountability records across Zambia.</p></div></div>
+<section class="section">
+  <div class="container">
+    <div class="dash-notice">ℹ️ <strong>Public Dashboard:</strong> These live records are published after SCRAZ review. The leaderboard shows each business’s share of submitted reports that have been verified; it is not a legal compliance determination.</div>
+    <div class="dash-summary">
+      <div class="dash-stat reveal"><div id="statBusinesses" class="ds-num">—</div><div class="ds-lbl">Registered Businesses</div></div>
+      <div class="dash-stat reveal"><div id="statOpenNeeds" class="ds-num">—</div><div class="ds-lbl">Open Community Needs</div></div>
+      <div class="dash-stat reveal"><div id="statFulfilledNeeds" class="ds-num">—</div><div class="ds-lbl">Needs Fulfilled</div></div>
+      <div class="dash-stat reveal"><div id="statVerifiedReports" class="ds-num">—</div><div class="ds-lbl">Verified CSR Reports</div></div>
+    </div>
+    <p id="publicDashboardStatus" class="auth-alert hidden" role="status" aria-live="polite"></p>
+    <div class="dash-grid">
+      <!-- Compliance leaders -->
+      <div class="dash-panel reveal">
+        <div class="dash-panel-header gold"><h3>🏆 Compliance Leaderboard — Above 50%</h3></div>
+        <div id="complianceLeaders" class="wall-list"></div>
+      </div>
+      <!-- Businesses with room to grow -->
+      <div class="dash-panel reveal">
+        <div class="dash-panel-header dark"><h3>📈 Building Momentum — Below 50%</h3></div>
+        <div id="buildingMomentum" class="wall-list"></div>
+      </div>
+      <!-- Open Community Needs -->
+      <div class="dash-panel reveal">
+        <div class="dash-panel-header dark"><h3>📋 Open Community Needs</h3></div>
+        <div id="openCommunityNeeds" class="needs-list"></div>
+      </div>
+      <!-- Recently Fulfilled -->
+      <div class="dash-panel reveal">
+        <div class="dash-panel-header" style="background:var(--green-pale);"><h3>✅ Recently Fulfilled</h3></div>
+        <div id="fulfilledCommunityNeeds" class="needs-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer"><div class="footer-inner"><div class="footer-brand"><img src="images/logo.webp" alt="SCRAZ Logo"><p>Social Corporate Responsibilities Association of Zambia.</p><div class="footer-tagline">"Building Capacities in our Communities"</div></div><div class="footer-col"><h4>Organisation</h4><a href="about.html">About SCRAZ</a><a href="news.html">News & Advocacy</a><a href="images.html">Images</a><a href="contact.html">Contact Us</a></div><div class="footer-col"><h4>Platform</h4><a href="dashboard.html">Community Dashboard</a><a href="business/portal.html">Business Portal</a><a href="admin.html">Admin Panel</a></div><div class="footer-col"><h4>Contact</h4><span>Plot 4813B Makishi Road</span><span>Emmasdale, Lusaka</span><span>+260 977 933 722</span><span>scraz3476@gmail.com</span></div></div><hr class="footer-divider"><div class="footer-bottom"><span>© 2025 SCRAZ.</span></div></footer>
+<script src="main.js"></script>
+</body>
+</html>

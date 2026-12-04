@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: scraz-platform
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    preDeployCommand: npm run db:migrate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: scraz-postgres
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "false"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@scraz.org.zm
+      - key: ADMIN_PASSWORD
+        generateValue: true
+
+databases:
+  - name: scraz-postgres
+    plan: basic-256mb
+    databaseName: scraz
+    user: scraz
