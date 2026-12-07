@@ -12,6 +12,22 @@
     .progress-card { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow-sm); }
     .progress-card h2 { font-family:var(--font-display); color:var(--green-dark); font-size:1.1rem; margin-bottom:.75rem; }
     .progress-note { background:var(--gold-pale); border:1px solid var(--gold-light); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:2rem; }
+    .cholera-alert { margin:0 0 2.5rem; padding:clamp(1.25rem,3vw,2.5rem); border:3px solid #9f1239; border-radius:var(--radius); background:linear-gradient(135deg,#fff1f2 0%,#fff7ed 100%); box-shadow:0 12px 32px rgba(159,18,57,.16); color:#3f111b; }
+    .cholera-alert-header { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+    .cholera-alert-icon { display:grid; place-items:center; flex:0 0 3.5rem; width:3.5rem; height:3.5rem; border-radius:50%; background:#9f1239; color:#fff; font-size:1.8rem; font-weight:900; }
+    .cholera-alert h2 { margin:0; color:#881337; font-family:var(--font-display); font-size:clamp(1.4rem,3vw,2rem); line-height:1.25; }
+    .cholera-alert-lead { margin:0 0 1.5rem; font-size:1.08rem; line-height:1.7; }
+    .cholera-guidance-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .cholera-guidance { padding:1.15rem; border:1px solid rgba(136,19,55,.18); border-radius:var(--radius); background:rgba(255,255,255,.82); }
+    .cholera-guidance h3 { margin:0 0 .65rem; color:#881337; font-size:1.05rem; }
+    .cholera-guidance ul { margin:0; padding-left:1.2rem; }
+    .cholera-guidance li { margin:.45rem 0; line-height:1.55; }
+    .cholera-emergency { margin:1.25rem 0 0; padding:1rem 1.15rem; border-left:5px solid #9f1239; background:#fff; font-size:1rem; line-height:1.65; }
+    .cholera-sources { margin:1rem 0 0; font-size:.9rem; }
+    .cholera-sources a { color:#7f1d1d; font-weight:700; text-decoration:underline; }
+    .cholera-disclaimer { margin:.6rem 0 0; font-size:.82rem; line-height:1.5; color:#5b343b; }
+    @media(max-width:800px){ .cholera-guidance-grid{grid-template-columns:1fr;} }
+    @media(prefers-reduced-motion:reduce){ .cholera-alert *{scroll-behavior:auto;} }
   </style>
 </head>
 <body>
@@ -32,6 +48,48 @@
     <p>Updates on community priorities and reviewed business contributions.</p>
   </div></div>
   <section class="section"><div class="container">
+    <section class="cholera-alert" role="region" aria-labelledby="choleraAlertTitle">
+      <div class="cholera-alert-header">
+        <div class="cholera-alert-icon" aria-hidden="true">!</div>
+        <div>
+          <p class="section-tag" style="margin:0 0 .35rem;color:#9f1239;">Public Health Notice · Please Read and Share</p>
+          <h2 id="choleraAlertTitle">Cholera outbreak response: SCRAZ mobilizes with the Ministry of Health</h2>
+        </div>
+      </div>
+      <p class="cholera-alert-lead">Cholera can cause dangerous dehydration very quickly, but prompt treatment saves lives. Help protect your household and community: use safe water, practise good hand hygiene, and seek care immediately if symptoms begin.</p>
+
+      <div class="cholera-guidance-grid">
+        <article class="cholera-guidance">
+          <h3>Prevent infection</h3>
+          <ul>
+            <li>Drink water that has been boiled or treated using approved instructions; store it in a clean, covered container.</li>
+            <li>Wash hands thoroughly with soap and safe water after using the toilet or helping someone who is ill, and before preparing or eating food.</li>
+            <li>Eat food freshly cooked and served hot; wash fruit and vegetables with safe water and keep food covered.</li>
+            <li>Use a toilet or latrine and keep faeces away from drinking water and food-preparation areas.</li>
+          </ul>
+        </article>
+        <article class="cholera-guidance">
+          <h3>Know the symptoms</h3>
+          <ul>
+            <li>Sudden, profuse watery diarrhoea, sometimes described as “rice-water” stools.</li>
+            <li>Vomiting and leg cramps may also occur.</li>
+            <li>Watch for dehydration: intense thirst, dry mouth, sunken eyes, weakness or dizziness, and passing very little urine.</li>
+          </ul>
+        </article>
+        <article class="cholera-guidance">
+          <h3>What to do now</h3>
+          <ul>
+            <li>Seek care at the nearest health facility or designated cholera treatment centre immediately. Do not wait for symptoms to worsen.</li>
+            <li>While arranging care, give oral rehydration solution (ORS) mixed exactly as the packet instructs, using safe water; offer frequent small sips if the person can drink.</li>
+            <li>If the person is very weak, drowsy, unable to drink, fainting, or passing little or no urine, treat it as an emergency and get urgent medical help.</li>
+            <li>Follow health workers’ instructions. Do not self-prescribe antibiotics or anti-diarrhoea medicines.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="cholera-emergency"><strong>Urgent:</strong> Anyone with sudden watery diarrhoea should get medical attention immediately. Start ORS while getting help if the person is awake and able to drink. Cholera is treatable—early care is critical.</p>
+      <p class="cholera-sources">Guidance: <a href="https://www.who.int/news-room/fact-sheets/detail/cholera" target="_blank" rel="noopener noreferrer">World Health Organization — Cholera fact sheet</a> · <a href="https://www.moh.gov.zm/" target="_blank" rel="noopener noreferrer">Zambia Ministry of Health</a></p>
+      <p class="cholera-disclaimer">This notice is for general awareness and does not replace assessment by a health professional. Follow the latest instructions from Zambia’s Ministry of Health and local health workers.</p>
+    </section>
     <div class="progress-note"><strong>How this page is updated:</strong> Pilot submissions are collected through Google Forms and reviewed by SCRAZ. Responses are not published automatically; public updates are added here after review.</div>
     <div class="progress-grid">
       <article class="progress-card"><h2>Community priorities</h2><p>Community needs can be shared with SCRAZ for review. Suitable updates may be published here once details have been checked.</p><a href="contact.html" class="btn-outline-green">Share a community need</a></article>

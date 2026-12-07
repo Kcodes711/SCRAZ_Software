@@ -59,6 +59,13 @@ test('public dashboard does not present unverified live metrics', async () => {
   assert.match(html, /not published automatically/);
   assert.match(html, /No public updates have been posted/);
   assert.doesNotMatch(html, /statBusinesses|statVerifiedReports|\/api\/public\/dashboard/);
+  assert.match(html, /Cholera outbreak response: SCRAZ mobilizes with the Ministry of Health/);
+  assert.match(html, /Prevent infection/);
+  assert.match(html, /Know the symptoms/);
+  assert.match(html, /What to do now/);
+  assert.match(html, /seek care at the nearest health facility/i);
+  assert.match(html, /www\.who\.int\/news-room\/fact-sheets\/detail\/cholera/);
+  assert.match(html, /www\.moh\.gov\.zm/);
 });
 
 test('GitHub Pages root mirrors the tested public site', async () => {
