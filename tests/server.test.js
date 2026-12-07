@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { after, before, test } = require('node:test');
 const app = require('../server');
 
@@ -57,4 +59,21 @@ test('public dashboard does not present unverified live metrics', async () => {
   assert.match(html, /not published automatically/);
   assert.match(html, /No public updates have been posted/);
   assert.doesNotMatch(html, /statBusinesses|statVerifiedReports|\/api\/public\/dashboard/);
+});
+
+test('GitHub Pages root mirrors the tested public site', async () => {
+  const root = path.resolve(__dirname, '..');
+  assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'www.scraz.org');
+  for (const relativePath of [
+    'index.html',
+    'contact.html',
+    'business/portal.html',
+    'dashboard.html',
+    'main.js',
+    'css/style.css'
+  ]) {
+    const publicFile = fs.readFileSync(path.join(root, 'public', relativePath));
+    const pagesFile = fs.readFileSync(path.join(root, relativePath));
+    assert.deepEqual(pagesFile, publicFile, `${relativePath} must be synchronized for GitHub Pages`);
+  }
 });

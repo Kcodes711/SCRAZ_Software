@@ -20,7 +20,7 @@ The configured forms are:
 
 The public contact email is `scraz.org@gmail.com`.
 
-**Important: respondent access needs owner-side configuration.** A browser preview of both supplied forms currently displays “To fill out this form, you must be signed in.” If the forms are meant for the public, open each form's responder-access settings and allow anyone with the link to respond. Turn off organization-only restrictions and “Limit to 1 response” if those settings require Google sign-in. If collecting email without sign-in, ask respondents to enter their email rather than requiring verified Google-account email. Test both forms in a signed-out/private browser before announcing them.
+**Important: verify respondent access.** Open each form's responder-access settings and allow the intended audience to respond. Turn off organization-only restrictions and “Limit to 1 response” if those settings require Google sign-in. If collecting email without sign-in, ask respondents to enter their email rather than requiring verified Google-account email. Test both forms in a signed-out/private browser before announcing them.
 
 ### Staff review workflow
 
@@ -40,6 +40,19 @@ npm start
 ```
 
 Open `http://localhost:3000`. To use another port, set `PORT` in the environment. The local Express server serves static files from `public/`; there are no database migrations or application login secrets.
+
+## Deploy to GitHub Pages
+
+The repository's custom domain is stored in the root `CNAME` file. The published GitHub Pages site uses the repository root, while the application source of truth is `public/`. `npm run build:pages` copies the current website files from `public/` to the repository root before they are pushed. `npm test` runs this sync automatically and verifies that the key published pages are in sync.
+
+Before pushing site changes, run:
+
+```sh
+npm test
+git status --short
+```
+
+Commit the generated root page and asset updates together with the corresponding `public/` changes, then push to `main`. GitHub Pages will publish the updated root files while preserving the custom-domain `CNAME`.
 
 ## Deploy to Render
 
