@@ -52,6 +52,26 @@ test('does not expose application files or obsolete login APIs', async () => {
   }
 });
 
+test('displays both official phone numbers consistently across public pages', async () => {
+  for (const page of [
+    '/index.html',
+    '/about.html',
+    '/news.html',
+    '/images.html',
+    '/dashboard.html',
+    '/contact.html',
+    '/admin.html',
+    '/business/portal.html'
+  ]) {
+    const response = await fetch(`${origin}${page}`);
+    assert.equal(response.status, 200, `${page} should be available`);
+    const html = await response.text();
+    assert.match(html, /href="tel:\+260977933722">\+260 977 933 722/, `${page} should include the first official number`);
+    assert.match(html, /href="tel:\+260979613331">\+260 979 613 331/, `${page} should include the second official number`);
+    assert.doesNotMatch(html, /\+260 XXX XXX XXX/, `${page} should not contain a placeholder number`);
+  }
+});
+
 test('public dashboard does not present unverified live metrics', async () => {
   const response = await fetch(`${origin}/dashboard.html`);
   assert.equal(response.status, 200);

@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* ---- FILTERS ---- */
+
     .filter-bar {
       display: flex;
       gap: 0.75rem;
@@ -39,7 +39,7 @@
     .f-btn:hover { border-color: var(--green-mid); color: var(--green-dark); }
     .f-btn.active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
 
-    /* ---- GALLERY GRID ---- */
+
     .gallery-grid {
       columns: 4;
       column-gap: 1.1rem;
@@ -110,7 +110,7 @@
     }
     .gallery-item:hover .zoom-icon { opacity: 1; }
 
-    /* ---- LIGHTBOX ---- */
+
     .lightbox {
       display: none;
       position: fixed;
@@ -199,7 +199,7 @@
       font-size: 0.82rem;
     }
 
-    /* ---- COUNT BADGE ---- */
+
     .gallery-count {
       font-size: 0.85rem;
       color: var(--gray-400);
@@ -220,12 +220,13 @@
 
 <div class="watermark"></div>
 
-<!-- TOP BAR -->
+
 <div class="topbar">
   <div class="topbar-inner">
     <div class="topbar-left">
       <span>📍 Plot 4813B Makishi Road, Emmasdale, Lusaka</span>
-      <span>📞 +260 977 933 722</span>
+      <span>📞 <a href="tel:+260977933722">+260 977 933 722</a></span>
+      <span>📞 <a href="tel:+260979613331">+260 979 613 331</a></span>
       <span>✉ scraz.org@gmail.com</span>
     </div>
     <div class="topbar-actions">
@@ -235,7 +236,7 @@
   </div>
 </div>
 
-<!-- NAVBAR -->
+
 <nav class="navbar">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
@@ -269,7 +270,7 @@
   </div>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="page-header">
   <div class="page-header-inner">
     <div class="breadcrumb"><a href="index.html">Home</a> › Images</div>
@@ -279,11 +280,11 @@
   </div>
 </div>
 
-<!-- GALLERY SECTION -->
+
 <section class="section">
   <div class="container">
 
-    <!-- Filters -->
+
     <div class="filter-bar">
       <span>Filter:</span>
       <button class="f-btn active" data-filter="all">All (23)</button>
@@ -295,7 +296,7 @@
 
     <div class="gallery-count">Showing <strong id="visibleCount">23</strong> of 23 images</div>
 
-    <!-- Gallery Grid -->
+
     <div class="gallery-grid" id="galleryGrid">
 
       <div class="gallery-item reveal" data-index="0" data-cat="outreach" data-title="SCRAZ Community Outreach" data-desc="SCRAZ team engaging with community members">
@@ -440,7 +441,7 @@
   </div>
 </section>
 
-<!-- LIGHTBOX -->
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-describedby="lbDesc" aria-hidden="true">
   <div class="lb-inner">
     <div class="lb-counter" id="lbCounter">1 / 23</div>
@@ -457,7 +458,7 @@
   </div>
 </div>
 
-<!-- FOOTER -->
+
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -483,8 +484,8 @@
       <span>Plot 4813B Makishi Road</span>
       <span>Behind Muleya School, Emmasdale</span>
       <span>P.O. Box 32632, Lusaka</span>
-      <span>+260 977 933 722</span>
-      <span>+260 979 613 331</span>
+      <a href="tel:+260977933722">+260 977 933 722</a>
+      <a href="tel:+260979613331">+260 979 613 331</a>
       <span>scraz.org@gmail.com</span>
     </div>
   </div>
