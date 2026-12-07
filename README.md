@@ -1,75 +1,61 @@
 # SCRAZ Platform
 
-The SCRAZ website and community-accountability platform, built with Node.js, Express, and PostgreSQL. It includes public information pages, a public community dashboard, a business reporting portal, and a role-protected administrator portal.
+The SCRAZ public website and Forms-first community reporting pilot. Businesses and community members submit information through Google Forms; authorized SCRAZ staff review responses in private Google Sheets. The website itself does not provide user accounts, login portals, or a database.
 
-## Requirements
+## Configure Google Forms
 
-- Node.js 22 or newer
-- PostgreSQL 14 or newer
-- npm (included with Node.js)
+Create two separate Google Forms:
+
+1. **Business impact report** — collect organization name, contact email, impact area, report title/description, contribution value if appropriate, and an evidence URL.
+2. **Community need** — collect the need, location, category, description, and optional follow-up contact details.
+
+Use the responder links (not the form editor links) from Google Forms. The current forms are embedded on the Business Submissions and Contact pages. Configure the forms to accept responses without requiring a Google sign-in if that fits SCRAZ's privacy and spam needs. Avoid file-upload questions because Google Forms requires respondents to sign in for uploads; collect an evidence URL instead.
+
+For each form, choose a response destination in Google Sheets. Keep the response spreadsheet restricted to authorized SCRAZ staff and do not enable public or “anyone with the link” access. Google Forms submissions are not automatically shown on this site.
+
+The configured forms are:
+
+- Business impact report: `https://docs.google.com/forms/d/e/1FAIpQLSfhZ8ydGJzPNkipltKlf2fb3t0y3B5gSB7F1eiYPGbmeWlABQ/viewform`
+- Community need and support: `https://docs.google.com/forms/d/e/1FAIpQLSexJY5ttKkZUFJ2AMcKIzsGr19OjaF3qtAI33qpWgMU3oaaNQ/viewform`
+
+The public contact email is `scraz.org@gmail.com`.
+
+**Important: respondent access needs owner-side configuration.** A browser preview of both supplied forms currently displays “To fill out this form, you must be signed in.” If the forms are meant for the public, open each form's responder-access settings and allow anyone with the link to respond. Turn off organization-only restrictions and “Limit to 1 response” if those settings require Google sign-in. If collecting email without sign-in, ask respondents to enter their email rather than requiring verified Google-account email. Test both forms in a signed-out/private browser before announcing them.
+
+### Staff review workflow
+
+- Give response-sheet access only to named staff Google accounts.
+- Review business reports and community needs in the response sheet; follow up directly by email or phone.
+- Add approved, non-sensitive public summaries to the Community Dashboard manually after review.
+- Do not publish the raw response spreadsheet or include private contact details in public updates.
 
 ## Run locally
 
-1. Install dependencies:
+Requirements: Node.js 22 or newer and npm.
 
-   ```sh
-   npm ci
-   ```
+```sh
+npm ci
+npm test
+npm start
+```
 
-2. Create a PostgreSQL database named `scraz` and copy `.env.example` to `.env`. Update `DATABASE_URL` with the local database credentials. For example:
-
-   ```text
-   DATABASE_URL=postgres://postgres:your-local-password@localhost:5432/scraz
-   ```
-
-3. Set unique local secrets in `.env`. `SESSION_SECRET` must be at least 32 bytes. `ADMIN_PASSWORD` must be at least 12 characters and no more than 72 UTF-8 bytes. Do not use the example values in a hosted environment.
-
-4. Start the server:
-
-   ```sh
-   npm start
-   ```
-
-   The server applies the database schema automatically at startup and listens on `http://localhost:3000` by default. You can also apply the schema explicitly with `npm run db:migrate`. Set `PORT` in `.env` to use another port.
-
-5. Open `http://localhost:3000`. The administrator account is created or updated from `ADMIN_EMAIL` and `ADMIN_PASSWORD` at each server start. Use those credentials on the Admin Login page.
-
-For iterative development, run `npm run dev` to restart the server when backend files change.
+Open `http://localhost:3000`. To use another port, set `PORT` in the environment. The local Express server serves static files from `public/`; there are no database migrations or application login secrets.
 
 ## Deploy to Render
 
-This repository includes a Render Blueprint in `render.yaml` that provisions a Node web service and PostgreSQL database.
+The included [render.yaml](./render.yaml) deploys a static site from `public/` and runs the integration tests during the build.
 
-1. Push the repository to GitHub and create a new Blueprint deployment in Render from that repository.
-2. Review the service and database plans shown by Render before provisioning; plan availability and pricing can change.
-3. Set `ADMIN_EMAIL` to the desired administrator email. Render generates `ADMIN_PASSWORD` and `SESSION_SECRET`; retrieve and store the generated administrator password securely before signing in. Replace it with a strong password after first access by updating the environment value in Render. The application syncs the configured administrator credentials at startup.
-4. Deploy. The Blueprint runs `npm ci`, applies migrations before deployment, and starts the app with `npm start`. The app also checks/applies the schema at startup.
-5. Confirm the deployment is healthy at `/api/health`, then test business registration, sign-in, report submission, admin review, and public dashboard updates on the hosted URL.
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint from the repository and review the static-site settings.
+3. Deploy the site and test both embedded Google Forms using the public site URL. Use the direct-form links below each embed as a fallback.
+4. Open the hosted business and community submission links and verify the responses arrive in the restricted Google Sheets destinations.
+5. Confirm the public dashboard contains only information SCRAZ has reviewed and chosen to publish.
 
-The Blueprint uses Render's internal database connection with `DATABASE_SSL=false`. If connecting to a PostgreSQL provider that requires SSL, set `DATABASE_SSL=true`. Keep `SESSION_SECRET`, `ADMIN_PASSWORD`, and database credentials in the hosting provider's secret environment settings, never in source control.
+The website can be hosted as a static site; no PostgreSQL database or persistent application server is required. Google Forms and Sheets are separate Google services and must be configured and permissioned by SCRAZ.
 
-## Application workflows
+## Scope and next phase
 
-- Businesses register and sign in, submit impact reports, attach an optional HTTP(S) evidence URL, and see review results.
-- Administrators sign in with the configured admin account, review or reject impact reports, and publish, fulfill, or reject community needs.
-- Community members can submit a need without an account. Submissions remain private until reviewed.
-- The public dashboard shows published and fulfilled needs and a compliance leaderboard based on the percentage of each participating business's submitted reports approved by SCRAZ. This is a review metric, not a legal-compliance certification.
-
-## Validation
-
-Run the API integration tests and checks with:
-
-```sh
-npm test
-node --check server.js
-node --check public/main.js
-npm audit
-```
-
-The integration tests use `pg-mem` and do not require a running PostgreSQL server. To exercise the deployed service or run it locally, use a real PostgreSQL database.
-
-## Current service boundaries
-
-- Evidence is stored as a validated HTTP(S) link; file uploads and evidence-file storage are not implemented.
-- The platform does not send email notifications. Contact details on the site are informational.
-- Business registrations are available to the public; administrator access is not self-service and must use the configured credentials.
+- The business and community Forms links are public submission entry points, not authenticated portals.
+- Submission status, review notes, and private response data are managed by staff in Google Sheets; submitters do not receive a self-service status dashboard.
+- The public dashboard is editorial/manual during this pilot and does not display live counts or a live compliance score.
+- Later, a standalone admin/business portal can replace Forms and Sheets. Before that migration, define access roles, privacy/retention rules, evidence handling, review states, and a scoring method; import only data SCRAZ is authorized to retain.
